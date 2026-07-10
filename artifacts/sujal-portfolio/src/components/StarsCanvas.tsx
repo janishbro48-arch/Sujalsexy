@@ -1,39 +1,57 @@
-import { useRef, useState } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Suspense } from "react";
-import { PointMaterial, Points, Preload } from "@react-three/drei";
-import * as random from "maath/random/dist/maath-random.esm";
-import CanvasErrorBoundary from "./CanvasErrorBoundary";
-import { isWebGLAvailable } from "../utils/webgl";
+import { useEffect, useRef } from "react";
 
-const Stars = (props: object) => {
-  const ref = useRef<any>(null);
-  const sphere = random.inSphere(new Float32Array(5000), { radius: 1.2 });
-
-  useFrame((_state, delta) => {
-    if (ref.current) {
-      ref.current.rotation.x -= delta / 10;
-      ref.current.rotation.y -= delta / 15;
-    }
-  });
-
-  return (
-    <group rotation={[0, 0, Math.PI / 4]}>
-      <Points ref={ref} positions={sphere} stride={3} frustumCulled {...props}>
-        <PointMaterial
-          transparent
-          color="#f272c8"
-          size={0.002}
-          sizeAttenuation={true}
-          depthWrite={false}
-        />
-      </Points>
-    </group>
-  );
-};
-
+// Pure CSS canvas stars — no WebGL, no flash, instant render
 const StarsCanvas = () => {
-  const [webglOk] = useState(() => isWebGLAvailable());
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let animId: number;
+
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+    resize();
+    window.addEventListener("resize", resize);
+
+    // Generate star positions once
+    const stars = Array.from({ length: 200 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 1.2 + 0.3,
+      alpha: Math.random() * 0.6 + 0.4,
+      speed: Math.random() * 0.003 + 0.001,
+      phase: Math.random() * Math.PI * 2,
+    }));
+
+    let t = 0;
+    const draw = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      t += 0.016;
+
+      for (const s of stars) {
+        const twinkle = s.alpha + Math.sin(t * s.speed * 60 + s.phase) * 0.25;
+        ctx.beginPath();
+        ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(242, 114, 200, ${Math.max(0.1, Math.min(1, twinkle))})`;
+        ctx.fill();
+      }
+
+      animId = requestAnimationFrame(draw);
+    };
+    draw();
+
+    return () => {
+      cancelAnimationFrame(animId);
+      window.removeEventListener("resize", resize);
+    };
+  }, []);
 
   return (
     <div
@@ -42,24 +60,13 @@ const StarsCanvas = () => {
         inset: 0,
         zIndex: 0,
         pointerEvents: "none",
-        background: "#050816", // always dark — visible before & after WebGL
+        background: "#050816",
       }}
     >
-      {webglOk && (
-        <CanvasErrorBoundary fallback={null}>
-          {/* alpha: true makes the canvas transparent so #050816 body shows through */}
-          <Canvas
-            camera={{ position: [0, 0, 1] }}
-            gl={{ alpha: true, antialias: false }}
-            style={{ background: "transparent" }}
-          >
-            <Suspense fallback={null}>
-              <Stars />
-            </Suspense>
-            <Preload all />
-          </Canvas>
-        </CanvasErrorBoundary>
-      )}
+      <canvas
+        ref={canvasRef}
+        style={{ display: "block", width: "100%", height: "100%" }}
+      />
     </div>
   );
 };

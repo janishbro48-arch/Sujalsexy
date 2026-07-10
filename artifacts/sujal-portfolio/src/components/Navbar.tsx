@@ -36,9 +36,11 @@ const Navbar = () => {
             window.scrollTo(0, 0);
           }}
         >
-          <div className="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-white font-bold text-xl shadow-[0_0_15px_#915EFF]">
-            S
-          </div>
+          <img
+            src="/sujal.jpg"
+            alt="Sujal"
+            className="w-10 h-10 rounded-full object-cover object-top border-2 border-[#915EFF] shadow-[0_0_15px_#915EFF]"
+          />
           <p className="text-white text-[18px] font-bold cursor-pointer flex">
             Sujal &nbsp;
             <span className="sm:block hidden text-secondary font-medium">| Video Editor</span>

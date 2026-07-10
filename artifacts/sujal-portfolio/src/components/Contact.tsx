@@ -191,7 +191,7 @@ const Contact = () => {
       >
         <EarthCanvas />
         <div className="flex gap-6 mt-8">
-          <a href="#" className="w-12 h-12 rounded-full bg-tertiary border border-white/10 flex items-center justify-center text-white hover:text-primary hover:border-primary transition-all">
+          <a href="https://www.instagram.com/sujal_editxss?igsh=aTkyMmxmMDc5bG5p" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-tertiary border border-white/10 flex items-center justify-center text-white hover:text-[#E1306C] hover:border-[#E1306C] transition-all">
             <FaInstagram size={24} />
           </a>
           <a href="#" className="w-12 h-12 rounded-full bg-tertiary border border-white/10 flex items-center justify-center text-white hover:text-primary hover:border-primary transition-all">

@@ -36,7 +36,7 @@ const StarsCanvas = () => {
   const [webglOk] = useState(() => isWebGLAvailable());
 
   return (
-    <div className="w-full h-auto absolute inset-0 z-[-1]">
+    <div className="fixed inset-0 z-0 pointer-events-none">
       {webglOk ? (
         <CanvasErrorBoundary fallback={<div className="w-full h-full bg-[#050816]" />}>
           <Canvas camera={{ position: [0, 0, 1] }}>

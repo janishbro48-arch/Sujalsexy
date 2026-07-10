@@ -1,7 +1,6 @@
 import {
   Navbar,
   Hero,
-  VideoIntro,
   About,
   Experience,
   Tech,
@@ -21,7 +20,6 @@ function App() {
       <div style={{ position: "relative", zIndex: 1 }}>
         <Navbar />
         <Hero />
-        <VideoIntro />
         <About />
         <Experience />
         <Tech />

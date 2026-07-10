@@ -18,3 +18,10 @@ expertMode = true
 [postMerge]
 path = "scripts/post-merge.sh"
 timeoutMs = 20000
+
+[userenv]
+
+[userenv.shared]
+VITE_EMAILJS_ACCESS_TOKEN = "LWBjm-TLBS1k5WahS"
+VITE_EMAILJS_SERVICE_ID = "service_xqs001p"
+VITE_EMAILJS_TEMPLATE_ID = "template_bksvasu"

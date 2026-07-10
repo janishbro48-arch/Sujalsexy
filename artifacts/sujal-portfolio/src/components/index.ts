@@ -7,3 +7,4 @@ export { default as Works } from './Works';
 export { default as Feedbacks } from './Feedbacks';
 export { default as Contact } from './Contact';
 export { default as StarsCanvas } from './StarsCanvas';
+export { default as VideoIntro } from './VideoIntro';

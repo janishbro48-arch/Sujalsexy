@@ -36,18 +36,29 @@ const StarsCanvas = () => {
   const [webglOk] = useState(() => isWebGLAvailable());
 
   return (
-    <div className="fixed inset-0 z-0 pointer-events-none">
-      {webglOk ? (
-        <CanvasErrorBoundary fallback={<div className="w-full h-full bg-[#050816]" />}>
-          <Canvas camera={{ position: [0, 0, 1] }}>
+    <div
+      style={{
+        position: "fixed",
+        inset: 0,
+        zIndex: 0,
+        pointerEvents: "none",
+        background: "#050816", // always dark — visible before & after WebGL
+      }}
+    >
+      {webglOk && (
+        <CanvasErrorBoundary fallback={null}>
+          {/* alpha: true makes the canvas transparent so #050816 body shows through */}
+          <Canvas
+            camera={{ position: [0, 0, 1] }}
+            gl={{ alpha: true, antialias: false }}
+            style={{ background: "transparent" }}
+          >
             <Suspense fallback={null}>
               <Stars />
             </Suspense>
             <Preload all />
           </Canvas>
         </CanvasErrorBoundary>
-      ) : (
-        <div className="w-full h-full bg-[#050816]" />
       )}
     </div>
   );

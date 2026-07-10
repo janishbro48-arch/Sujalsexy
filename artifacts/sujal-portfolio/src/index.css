@@ -93,8 +93,36 @@
   }
 }
 
-html {
+html,
+body {
+  background-color: #050816 !important;
+  color: #ffffff;
   scroll-behavior: smooth;
+}
+
+/* ── Override react-vertical-timeline-component defaults ── */
+.vertical-timeline-element-content {
+  background: rgba(21, 16, 48, 0.9) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 12px rgba(145, 94, 255, 0.25) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.vertical-timeline-element-content-arrow {
+  border-right-color: rgba(145, 94, 255, 0.3) !important;
+}
+
+.vertical-timeline-element-date {
+  color: #aaa6c3 !important;
+  opacity: 1 !important;
+}
+
+.vertical-timeline::before {
+  background: linear-gradient(to bottom, #915EFF, rgba(145, 94, 255, 0.2)) !important;
+}
+
+.vertical-timeline-element-icon {
+  box-shadow: 0 0 0 4px #915EFF, inset 0 2px 0 rgba(0,0,0,.08), 0 3px 0 4px rgba(0,0,0,.05) !important;
 }
 
 .hash-span {

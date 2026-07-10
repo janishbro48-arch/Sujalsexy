@@ -12,16 +12,14 @@ import {
 
 function App() {
   return (
-    <div className="relative z-0" style={{ background: "#050816", minHeight: "100vh" }}>
-      {/* Stars canvas fixed behind all content */}
+    <div style={{ background: "#050816", minHeight: "100vh", position: "relative" }}>
+      {/* Stars fixed behind all content */}
       <StarsCanvas />
 
-      <div className="relative z-10">
-        <div>
-          <Navbar />
-          <Hero />
-        </div>
-
+      {/* All page content sits above stars */}
+      <div style={{ position: "relative", zIndex: 1 }}>
+        <Navbar />
+        <Hero />
         <About />
         <Experience />
         <Tech />
@@ -29,9 +27,9 @@ function App() {
         <Feedbacks />
         <Contact />
 
-        <footer className="w-full border-t border-[rgba(255,255,255,0.05)] py-6 mt-10">
-          <div className="max-w-7xl mx-auto px-6 flex justify-center items-center">
-            <p className="text-[#aaa6c3] text-sm">
+        <footer style={{ borderTop: "1px solid rgba(255,255,255,0.05)", padding: "24px 0", marginTop: "40px" }}>
+          <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 24px", textAlign: "center" }}>
+            <p style={{ color: "#aaa6c3", fontSize: "14px" }}>
               © {new Date().getFullYear()} Sujal. All rights reserved.
             </p>
           </div>

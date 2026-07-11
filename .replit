@@ -24,4 +24,4 @@ timeoutMs = 20000
 [userenv.shared]
 VITE_EMAILJS_ACCESS_TOKEN = "LWBjm-TLBS1k5WahS"
 VITE_EMAILJS_SERVICE_ID = "service_xqs001p"
-VITE_EMAILJS_TEMPLATE_ID = "template_bksvasu"
+VITE_EMAILJS_TEMPLATE_ID = "template_d55i8lo"

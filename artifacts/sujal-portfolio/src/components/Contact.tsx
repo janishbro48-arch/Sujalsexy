@@ -126,7 +126,13 @@ const Contact = () => {
         },
         (error) => {
           setLoading(false);
-          setStatus({ type: "error", message: "Ah, something went wrong. Please try again." });
+          const detail = typeof error?.text === "string" ? error.text : "";
+          setStatus({
+            type: "error",
+            message: detail
+              ? `Message failed to send: ${detail}`
+              : "Ah, something went wrong. Please try again.",
+          });
           console.log(error);
         }
       );

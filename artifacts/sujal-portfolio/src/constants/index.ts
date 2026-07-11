@@ -13,7 +13,7 @@ export const services = [
 ];
 
 export const technologies = [
-  { name: "CapCut", logo: "/logos/capcut.png", bg: "#0a0a0a" },
+  { name: "CapCut", logo: "/logos/capcut-white.png", bg: "#0a0a0a" },
   { name: "Alight Motion", logo: "/logos/alightmotion.png", bg: "#0a0a0a" },
   { name: "Premiere Pro", logo: "/logos/premiere.svg", bg: "#00005b" },
   { name: "After Effects", logo: "/logos/aftereffects.svg", bg: "#1a0050" },
@@ -26,7 +26,7 @@ export const experiences = [
     title: "Freelance Video Editor",
     company_name: "Self Employed",
     iconBg: "#0a0a0a",
-    icon: "/logos/capcut.png",
+    icon: "/logos/capcut-white.png",
     date: "2024 — Present",
     points: [
       "Creating cinematic reels and YouTube edits for clients.",

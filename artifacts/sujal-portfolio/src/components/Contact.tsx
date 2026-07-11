@@ -2,7 +2,7 @@ import { Suspense, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Preload, useTexture } from "@react-three/drei";
+import { Html, OrbitControls, Preload, useTexture } from "@react-three/drei";
 import { FaInstagram, FaYoutube } from "react-icons/fa";
 import CanvasErrorBoundary from "./CanvasErrorBoundary";
 import { isWebGLAvailable } from "../utils/webgl";
@@ -12,9 +12,11 @@ import { slideIn } from "../utils/motion";
 
 const CanvasLoader = () => {
   return (
-    <div className="flex justify-center items-center w-full h-full text-white flex-col gap-2">
-      <div className="canvas-loader" style={{ fontSize: '8px' }}></div>
-    </div>
+    <Html center>
+      <div className="flex justify-center items-center flex-col gap-2">
+        <div className="canvas-loader" style={{ fontSize: '8px' }}></div>
+      </div>
+    </Html>
   );
 };
 

@@ -9,12 +9,14 @@ const FeedbackCard = ({
   name,
   designation,
   company,
+  avatar,
 }: {
   index: number;
   testimonial: string;
   name: string;
   designation: string;
   company: string;
+  avatar: string;
 }) => (
   <motion.div
     variants={fadeIn("", "spring", index * 0.5, 0.75)}
@@ -34,9 +36,11 @@ const FeedbackCard = ({
             {designation} • {company}
           </p>
         </div>
-        <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">
-          {name[1].toUpperCase()}
-        </div>
+        <img
+          src={avatar}
+          alt={name}
+          className="w-12 h-12 rounded-full object-cover border-2 border-primary/40"
+        />
       </div>
     </div>
   </motion.div>

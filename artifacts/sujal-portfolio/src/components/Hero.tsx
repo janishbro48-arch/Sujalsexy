@@ -32,6 +32,17 @@ const Hero = () => {
   const [muted, setMuted] = useState(true);
   const [videoLoaded, setVideoLoaded] = useState(false);
 
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    // Force muted + play explicitly — some browsers ignore the
+    // autoPlay/muted JSX attributes on first paint.
+    v.muted = true;
+    v.play().catch(() => {
+      /* autoplay blocked — user can still tap play controls */
+    });
+  }, []);
+
   const toggleMute = () => {
     const v = videoRef.current;
     if (!v) return;
@@ -59,6 +70,7 @@ const Hero = () => {
         muted          // must start muted for autoplay to work on mobile
         playsInline
         onCanPlay={() => setVideoLoaded(true)}
+        onLoadedData={() => setVideoLoaded(true)}
         style={{
           position: "absolute",
           inset: 0,
@@ -99,20 +111,22 @@ const Hero = () => {
           zIndex: 2,
           maxWidth: "1280px",
           margin: "0 auto",
-          padding: "120px 24px 0",
+          padding: "100px 20px 0",
           width: "100%",
           display: "flex",
           flexDirection: "row",
           alignItems: "flex-start",
-          gap: "20px",
+          gap: "16px",
+          boxSizing: "border-box",
         }}
       >
         {/* Vertical accent line */}
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginTop: "20px" }}>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginTop: "20px", flexShrink: 0 }}>
           <div
             style={{
-              width: "20px",
-              height: "20px",
+              width: "18px",
+              height: "18px",
+              minWidth: "18px",
               borderRadius: "50%",
               background: "#915EFF",
               boxShadow: "0 0 10px #915EFF",
@@ -121,30 +135,75 @@ const Hero = () => {
           <div
             style={{
               width: "4px",
-              height: "clamp(120px, 20vw, 320px)",
+              height: "clamp(140px, 30vh, 320px)",
               background: "linear-gradient(to bottom, #804dee, rgba(60,51,80,0))",
             }}
           />
         </div>
 
-        <div>
+        <div style={{ minWidth: 0, flex: 1 }}>
           <h1
             style={{
               fontWeight: 900,
               color: "#fff",
-              fontSize: "clamp(36px, 8vw, 80px)",
-              lineHeight: 1.2,
-              marginTop: "8px",
-              marginBottom: "12px",
+              fontSize: "clamp(30px, 7.5vw, 80px)",
+              lineHeight: 1.15,
+              marginTop: "4px",
+              marginBottom: "10px",
+              wordBreak: "break-word",
             }}
           >
             Hi, I'm <span style={{ color: "#915EFF" }}>Sujal</span>
           </h1>
-          <p style={{ fontWeight: 500, fontSize: "clamp(14px, 3vw, 26px)", color: "#fff", marginBottom: "0" }}>
+          <p style={{ fontWeight: 500, fontSize: "clamp(15px, 3.2vw, 26px)", color: "#fff", marginBottom: "0", lineHeight: 1.4 }}>
             <TypewriterText />
             <br />
-            A video editor crafting cinematic stories.
+            <span style={{ fontSize: "clamp(13px, 2.6vw, 22px)", color: "#e2e0f0" }}>
+              A video editor crafting cinematic stories.
+            </span>
           </p>
+
+          {/* Edited-with app logos strip */}
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: "10px",
+              marginTop: "28px",
+              alignItems: "center",
+            }}
+          >
+            <span style={{ color: "#aaa6c3", fontSize: "12px", textTransform: "uppercase", letterSpacing: "1.5px", marginRight: "4px" }}>
+              Edited with
+            </span>
+            {[
+              { label: "C", name: "CapCut", color: "#ffffff" },
+              { label: "AM", name: "Alight Motion", color: "#00FF88" },
+              { label: "Pr", name: "Premiere Pro", color: "#9999FF" },
+              { label: "Ae", name: "After Effects", color: "#915EFF" },
+            ].map((app) => (
+              <div
+                key={app.name}
+                title={app.name}
+                style={{
+                  width: "34px",
+                  height: "34px",
+                  borderRadius: "10px",
+                  background: "rgba(255,255,255,0.06)",
+                  border: `1px solid ${app.color}66`,
+                  color: app.color,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontSize: "12px",
+                  fontWeight: 800,
+                  backdropFilter: "blur(6px)",
+                }}
+              >
+                {app.label}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 

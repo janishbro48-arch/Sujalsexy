@@ -2,7 +2,7 @@ import { Suspense, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Preload } from "@react-three/drei";
+import { OrbitControls, Preload, useTexture } from "@react-three/drei";
 import { FaInstagram, FaYoutube } from "react-icons/fa";
 import CanvasErrorBoundary from "./CanvasErrorBoundary";
 import { isWebGLAvailable } from "../utils/webgl";
@@ -18,12 +18,17 @@ const CanvasLoader = () => {
   );
 };
 
-const Earth = () => (
-  <mesh scale={2.5}>
-    <sphereGeometry args={[1, 32, 32]} />
-    <meshStandardMaterial color="#151030" wireframe opacity={0.5} transparent />
-  </mesh>
-);
+const Earth = () => {
+  const texture = useTexture(
+    "https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg"
+  );
+  return (
+    <mesh scale={2.5}>
+      <sphereGeometry args={[1, 64, 64]} />
+      <meshStandardMaterial map={texture} metalness={0.1} roughness={0.8} />
+    </mesh>
+  );
+};
 
 const EarthFallback = () => (
   <div className="w-full h-full flex items-center justify-center">

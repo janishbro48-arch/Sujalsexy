@@ -63,18 +63,28 @@ export const testimonials = [
     name: "@travel.vibes",
     designation: "Travel Creator",
     company: "Instagram",
+    avatar: "https://randomuser.me/api/portraits/women/44.jpg",
   },
   {
     testimonial: "The best editor I've worked with. His transitions are smooth and his color grading is next level.",
     name: "@gamer.hub",
     designation: "Gaming Channel",
     company: "YouTube",
+    avatar: "https://randomuser.me/api/portraits/men/32.jpg",
   },
   {
     testimonial: "Super talented and delivers on time. My brand video got so much more engagement thanks to Sujal.",
     name: "@shopwith.maya",
     designation: "Brand Owner",
     company: "Local Business",
+    avatar: "https://randomuser.me/api/portraits/women/68.jpg",
+  },
+  {
+    testimonial: "Insanely creative with transitions. Every reel Sujal edits ends up going viral on our page.",
+    name: "@fit.with.arjun",
+    designation: "Fitness Influencer",
+    company: "Instagram",
+    avatar: "https://randomuser.me/api/portraits/men/56.jpg",
   },
 ];
 

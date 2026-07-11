@@ -19,9 +19,19 @@ const ExperienceCard = ({ experience }: { experience: any }) => (
     date={experience.date}
     iconStyle={{ background: experience.iconBg, color: "#fff", boxShadow: "0 0 15px #915EFF" }}
     icon={
-      <div className="flex justify-center items-center w-full h-full text-xl font-bold">
-        {experience.title[0]}
-      </div>
+      experience.icon ? (
+        <div className="flex justify-center items-center w-full h-full p-2">
+          <img
+            src={experience.icon}
+            alt={experience.title}
+            className="w-full h-full object-contain"
+          />
+        </div>
+      ) : (
+        <div className="flex justify-center items-center w-full h-full text-xl font-bold">
+          {experience.title[0]}
+        </div>
+      )
     }
   >
     <div>

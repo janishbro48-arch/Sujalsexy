@@ -19,9 +19,7 @@ const CanvasLoader = () => {
 };
 
 const Earth = () => {
-  const texture = useTexture(
-    "https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg"
-  );
+  const texture = useTexture("/earth.jpg");
   return (
     <mesh scale={2.5}>
       <sphereGeometry args={[1, 64, 64]} />
@@ -47,13 +45,22 @@ const EarthCanvas = () => {
     <CanvasErrorBoundary fallback={<EarthFallback />}>
       <Canvas
         shadows
-        frameloop="demand"
+        frameloop="always"
         dpr={[1, 2]}
         gl={{ preserveDrawingBuffer: true }}
         camera={{ fov: 45, near: 0.1, far: 200, position: [-4, 3, 6] }}
       >
         <Suspense fallback={<CanvasLoader />}>
-          <OrbitControls autoRotate enableZoom={false} maxPolarAngle={Math.PI / 2} minPolarAngle={Math.PI / 2} />
+          <ambientLight intensity={0.8} />
+          <directionalLight position={[5, 3, 5]} intensity={1} />
+          <OrbitControls
+            autoRotate
+            autoRotateSpeed={0.6}
+            enableZoom={false}
+            enablePan={false}
+            maxPolarAngle={Math.PI / 1.6}
+            minPolarAngle={Math.PI / 2.6}
+          />
           <Earth />
           <Preload all />
         </Suspense>

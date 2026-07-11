@@ -13,19 +13,20 @@ export const services = [
 ];
 
 export const technologies = [
-  { name: "CapCut", color: "#ffffff" },
-  { name: "Alight Motion", color: "#00FF88" },
-  { name: "Premiere Pro", color: "#FF00FF" },
-  { name: "After Effects", color: "#9999FF" },
-  { name: "DaVinci Resolve", color: "#FF5555" },
-  { name: "Photoshop", color: "#31A8FF" },
+  { name: "CapCut", logo: "/logos/capcut.png", bg: "#0a0a0a" },
+  { name: "Alight Motion", logo: "/logos/alightmotion.png", bg: "#0a0a0a" },
+  { name: "Premiere Pro", logo: "/logos/premiere.svg", bg: "#00005b" },
+  { name: "After Effects", logo: "/logos/aftereffects.svg", bg: "#1a0050" },
+  { name: "DaVinci Resolve", logo: "/logos/davinci.webp", bg: "#1a1a1a" },
+  { name: "Photoshop", logo: "/logos/photoshop.png", bg: "#001b3d" },
 ];
 
 export const experiences = [
   {
     title: "Freelance Video Editor",
     company_name: "Self Employed",
-    iconBg: "#383E56",
+    iconBg: "#0a0a0a",
+    icon: "/logos/capcut.png",
     date: "2024 — Present",
     points: [
       "Creating cinematic reels and YouTube edits for clients.",
@@ -36,7 +37,8 @@ export const experiences = [
   {
     title: "Content Creator Editor",
     company_name: "YouTube Creators",
-    iconBg: "#E6DEDD",
+    iconBg: "#ffffff",
+    icon: "/logos/youtube.svg",
     date: "2023 — 2024",
     points: [
       "Edited engaging YouTube videos and Instagram reels.",
@@ -47,7 +49,8 @@ export const experiences = [
   {
     title: "Motion Graphics Designer",
     company_name: "Local Brands",
-    iconBg: "#383E56",
+    iconBg: "#0a0a0a",
+    icon: "/logos/alightmotion.png",
     date: "2023",
     points: [
       "Designed animated intros, outros, and lower-thirds for creators and brands.",
@@ -92,6 +95,7 @@ export const projects = [
   {
     name: "Cinematic Travel Reel",
     description: "A 60-second travel reel with smooth transitions, color-graded footage, and atmospheric music sync. Edited in CapCut with custom motion effects.",
+    image: "/thumbnails/travel.jpg",
     tags: [
       { name: "CapCut", color: "blue-text-gradient" },
       { name: "Color Grading", color: "green-text-gradient" },
@@ -101,6 +105,7 @@ export const projects = [
   {
     name: "YouTube Gaming Highlights",
     description: "Fast-paced gaming highlights reel with dynamic cuts, animated text overlays, and sound design sync. Created for a gaming channel using Alight Motion.",
+    image: "/thumbnails/gaming.jpg",
     tags: [
       { name: "Alight Motion", color: "blue-text-gradient" },
       { name: "Motion Graphics", color: "green-text-gradient" },
@@ -110,6 +115,7 @@ export const projects = [
   {
     name: "Brand Promo Video",
     description: "A 30-second brand promotional video with logo animation, product shots, and professional color treatment. Delivered for a local business client.",
+    image: "/thumbnails/brand.jpg",
     tags: [
       { name: "Premiere Pro", color: "blue-text-gradient" },
       { name: "After Effects", color: "green-text-gradient" },

@@ -1,59 +1,5 @@
-import { Suspense, useState } from "react";
-import { Canvas } from "@react-three/fiber";
-import { Float, OrbitControls, Preload } from "@react-three/drei";
 import SectionWrapper from "../hoc/SectionWrapper";
 import { technologies } from "../constants";
-import CanvasErrorBoundary from "./CanvasErrorBoundary";
-import { isWebGLAvailable } from "../utils/webgl";
-
-const CanvasLoader = () => (
-  <div className="flex justify-center items-center w-full h-full">
-    <div className="canvas-loader" style={{ fontSize: "6px" }} />
-  </div>
-);
-
-const Ball = ({ color }: { color: string }) => (
-  <Float speed={1.75} rotationIntensity={1} floatIntensity={2}>
-    <ambientLight intensity={0.5} />
-    <directionalLight position={[0, 0, 0.05]} />
-    <mesh castShadow receiveShadow scale={2.75}>
-      <icosahedronGeometry args={[1, 1]} />
-      <meshStandardMaterial
-        color={color}
-        polygonOffset
-        polygonOffsetFactor={-5}
-        flatShading
-        roughness={0.2}
-        metalness={0.8}
-      />
-    </mesh>
-  </Float>
-);
-
-const BallFallback = ({ color }: { color: string }) => (
-  <div
-    className="w-full h-full rounded-full border-2"
-    style={{ background: color, borderColor: color, opacity: 0.8 }}
-  />
-);
-
-const BallCanvas = ({ color }: { color: string }) => {
-  const [webglOk] = useState(() => isWebGLAvailable());
-
-  if (!webglOk) return <BallFallback color={color} />;
-
-  return (
-    <CanvasErrorBoundary fallback={<BallFallback color={color} />}>
-      <Canvas frameloop="always" dpr={[1, 2]} gl={{ preserveDrawingBuffer: true }}>
-        <Suspense fallback={<CanvasLoader />}>
-          <OrbitControls enableZoom={false} />
-          <Ball color={color} />
-        </Suspense>
-        <Preload all />
-      </Canvas>
-    </CanvasErrorBoundary>
-  );
-};
 
 const Tech = () => (
   <div>
@@ -68,9 +14,20 @@ const Tech = () => (
 
     <div className="flex flex-row flex-wrap justify-center gap-10">
       {technologies.map((tech) => (
-        <div className="w-28 h-28 flex flex-col items-center gap-2" key={tech.name}>
-          <div className="w-24 h-24 cursor-pointer">
-            <BallCanvas color={tech.color} />
+        <div
+          className="w-28 flex flex-col items-center gap-3 group"
+          key={tech.name}
+        >
+          <div
+            className="w-24 h-24 rounded-2xl flex items-center justify-center p-4 border border-white/10 shadow-[0_0_15px_rgba(0,0,0,0.4)] transition-transform duration-300 group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(145,94,255,0.4)]"
+            style={{ background: tech.bg }}
+          >
+            <img
+              src={tech.logo}
+              alt={tech.name}
+              className="w-full h-full object-contain"
+              loading="lazy"
+            />
           </div>
           <p className="text-secondary text-sm font-medium text-center">{tech.name}</p>
         </div>
